@@ -1,0 +1,61 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="checkout-wrapper">
+
+    <div class="checkout-box">
+
+        <!-- LEFT -->
+        <div class="checkout-form">
+            <h2>Checkout</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <input type="text" name="full_name" placeholder="Full Name" required>
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                </div>
+
+                <input type="text" name="street" placeholder="Street Address" required>
+
+                <div class="form-row">
+                    <input type="text" name="building" placeholder="Building / Apartment">
+                    <input type="text" name="city" placeholder="City" required>
+                </div>
+
+                <input type="text" name="emirate" placeholder="Emirate" required>
+
+                <button type="submit" class="pay-btn">
+                    Proceed to Payment
+                </button>
+            </form>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="checkout-summary">
+            <h3>Order Summary</h3>
+
+            {% for item in items %}
+            <div class="summary-item">
+                <span>{{ item.plant.name }} × {{ item.quantity }}</span>
+                <span>AED {{ item.subtotal }}</span>
+            </div>
+            {% endfor %}
+
+            <div class="summary-total">
+                <span>Total</span>
+                <span>AED {{ total }}</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+
+
+

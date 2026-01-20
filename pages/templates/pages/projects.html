@@ -1,0 +1,39 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Projects | Fontana{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <h2>Our Projects</h2>
+    <p>
+        A selection of our completed landscaping and outdoor design projects.
+    </p>
+</section>
+
+<section class="section projects-grid">
+
+    <div class="project-card">
+    <img src="{% static 'pages/images/image1.jpg' %}" alt="Luxury Garden">
+    <h3>Luxury Garden Design</h3>
+</div>
+
+<div class="project-card">
+    <img src="{% static 'pages/images/image2.jpg' %}" alt="Modern Landscape">
+    <h3>Modern Outdoor Space</h3>
+</div>
+
+<div class="project-card">
+    <img src="{% static 'pages/images/image3.jpg' %}" alt="Swimming Pool">
+    <h3>Swimming Pool Area</h3>
+</div>
+
+<div class="project-card">
+    <img src="{% static 'pages/images/image4.jpg' %}" alt="Hard Landscaping">
+    <h3>Hard Landscaping Project</h3>
+</div>
+
+</section>
+
+{% endblock %}

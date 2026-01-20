@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Fontana Landscaping{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'pages/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Fontana</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/projects/">Projects</a>
+        <a href="/store/">Store</a>
+        <a href="/contact/">Contact</a>
+
+    </div>
+</nav>
+
+
+{% block content %}{% endblock %}
+
+<footer>
+    <p>© 2026 Fontana Landscaping</p>
+</footer>
+
+</body>
+</html>

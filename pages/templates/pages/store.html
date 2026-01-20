@@ -1,0 +1,33 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}Store | Fontana{% endblock %}
+
+{% block content %}
+
+<section class="store-section">
+    <h1 class="store-title">Our Plants</h1>
+
+    <div class="plants-grid">
+        {% for plant in plants %}
+        <div class="plant-card">
+            <a href="{% url 'plant_detail' plant.id %}">
+                <img src="{{ plant.image.url }}" alt="{{ plant.name }}">
+                <h3>{{ plant.name }}</h3>
+            </a>
+            <a href="{% url 'plant_detail' plant.id %}" class="btn btn-outline">
+    View
+</a>
+
+<a href="{% url 'add_to_cart' plant.id %}" class="btn btn-cart">
+    Add to Cart
+</a>
+
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
+
+
